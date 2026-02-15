@@ -1,0 +1,276 @@
+---
+# Triage Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triage-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: triage-agent
+  template:
+    metadata:
+      labels:
+        app: triage-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "triage-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: triage-agent
+          image: triage-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: triage-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: triage-agent
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+# Concepts Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: concepts-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: concepts-agent
+  template:
+    metadata:
+      labels:
+        app: concepts-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "concepts-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: concepts-agent
+          image: concepts-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: concepts-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: concepts-agent
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+# Code Review Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: code-review-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: code-review-agent
+  template:
+    metadata:
+      labels:
+        app: code-review-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "code-review-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: code-review-agent
+          image: code-review-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: code-review-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: code-review-agent
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+# Debug Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: debug-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: debug-agent
+  template:
+    metadata:
+      labels:
+        app: debug-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "debug-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: debug-agent
+          image: debug-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: debug-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: debug-agent
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+# Exercise Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exercise-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exercise-agent
+  template:
+    metadata:
+      labels:
+        app: exercise-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "exercise-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: exercise-agent
+          image: exercise-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: exercise-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: exercise-agent
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+# Progress Agent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress-agent
+  namespace: learnflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: progress-agent
+  template:
+    metadata:
+      labels:
+        app: progress-agent
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "progress-agent"
+        dapr.io/app-port: "8000"
+    spec:
+      containers:
+        - name: progress-agent
+          image: progress-agent:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: progress-agent
+  namespace: learnflow
+spec:
+  selector:
+    app: progress-agent
+  ports:
+    - port: 8000
+      targetPort: 8000

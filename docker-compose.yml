@@ -1,0 +1,115 @@
+version: "3.8"
+
+services:
+  # Infrastructure
+  kafka:
+    image: bitnami/kafka:latest
+    ports:
+      - "9092:9092"
+    environment:
+      - KAFKA_CFG_NODE_ID=0
+      - KAFKA_CFG_PROCESS_ROLES=controller,broker
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+    volumes:
+      - kafka_data:/bitnami/kafka
+
+  postgresql:
+    image: bitnami/postgresql:16
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRESQL_USERNAME=appuser
+      - POSTGRESQL_PASSWORD=apppassword
+      - POSTGRESQL_DATABASE=appdb
+    volumes:
+      - pg_data:/bitnami/postgresql
+
+  # Agent Services
+  triage-agent:
+    build: ./services/triage-agent
+    ports:
+      - "8001:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  concepts-agent:
+    build: ./services/concepts-agent
+    ports:
+      - "8002:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  code-review-agent:
+    build: ./services/code-review-agent
+    ports:
+      - "8003:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  debug-agent:
+    build: ./services/debug-agent
+    ports:
+      - "8004:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  exercise-agent:
+    build: ./services/exercise-agent
+    ports:
+      - "8005:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  progress-agent:
+    build: ./services/progress-agent
+    ports:
+      - "8006:8000"
+    environment:
+      - SERVICE_PORT=8000
+      - DAPR_HTTP_PORT=3500
+    depends_on:
+      - kafka
+      - postgresql
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - triage-agent
+      - concepts-agent
+      - code-review-agent
+      - debug-agent
+      - exercise-agent
+      - progress-agent
+
+volumes:
+  kafka_data:
+  pg_data:
